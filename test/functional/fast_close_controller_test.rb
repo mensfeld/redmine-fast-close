@@ -63,4 +63,39 @@ class FastCloseControllerTest < Redmine::ControllerTest
     assert_not_predicate @issue.reload, :closed?
     assert_response :forbidden
   end
+
+  def test_close_closes_own_issue_with_edit_own_issues_permission
+    role = Role.find(1)
+    role.remove_permission!(:edit_issues)
+    role.add_permission!(:edit_own_issues)
+
+    post :close, params: { id: @issue.id }
+
+    assert_redirected_to "/issues/#{@issue.id}"
+    assert_predicate @issue.reload, :closed?
+  end
+
+  def test_close_is_denied_for_other_issue_with_edit_own_issues_permission
+    role = Role.find(1)
+    role.remove_permission!(:edit_issues)
+    role.add_permission!(:edit_own_issues)
+    @issue.update_columns(author_id: 3)
+
+    post :close, params: { id: @issue.id }
+
+    assert_not_predicate @issue.reload, :closed?
+    assert_response :forbidden
+  end
+
+  def test_close_is_denied_when_edit_issues_is_limited_to_other_tracker
+    role = Role.find(1)
+    role.permissions_all_trackers = { "edit_issues" => "0" }
+    role.permissions_tracker_ids = { "edit_issues" => ["2"] }
+    role.save!
+
+    post :close, params: { id: @issue.id }
+
+    assert_not_predicate @issue.reload, :closed?
+    assert_response :forbidden
+  end
 end
