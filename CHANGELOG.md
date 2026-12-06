@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.1] - Unreleased
+
+### Fixed
+- Closing an issue that has an open subtask or is blocked by an open issue now shows Redmine's reason instead of "You are not allowed to close this issue."
+
 ## [1.1.0] - 2026-05-06
 
 ### Added
