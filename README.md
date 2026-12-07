@@ -1,6 +1,6 @@
 # Redmine Fast Close
 
-One-click issue closing for Redmine. Adds a **"Zamknij"** / **"Close"** button directly in the issue toolbar, next to the Edit button.
+One-click issue closing for Redmine. Adds a **"Zamknij"** / **"Close"** button to the issue view, in the Previous/Next box inside the issue details.
 
 ## Why?
 
@@ -27,6 +27,12 @@ git clone https://github.com/mensfeld/redmine-fast-close.git plugins/redmine_fas
 ```
 
 No migrations required — this plugin only adds a UI feature.
+
+## Configuration
+
+In **Administration → Plugins**, click **Configure** next to Redmine Fast Close. The **Target closed status** setting picks the closed status that the button sets. Its list shows only closed statuses.
+
+When **Target closed status** is left at **First closed status (default)**, the button uses the first closed status by position. It does the same when the selected status no longer exists or is no longer closed.
 
 ## License
 

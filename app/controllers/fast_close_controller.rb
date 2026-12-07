@@ -22,7 +22,7 @@ class FastCloseController < ApplicationController
     end
 
     unless @issue.new_statuses_allowed_to(User.current).include?(closed_status)
-      flash[:error] = l(:error_status_transition_not_allowed)
+      flash[:error] = @issue.transition_warning || l(:error_status_transition_not_allowed)
       redirect_to issue_path(@issue)
       return
     end
