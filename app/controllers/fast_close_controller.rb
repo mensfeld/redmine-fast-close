@@ -2,10 +2,12 @@
 
 # Controller that handles one-click issue closing.
 # Finds the target closed status and transitions the issue to it.
-# Authorization relies on Redmine's workflow — if the user can transition to a closed status,
-# they can use this shortcut.
+# Authorization matches Redmine's issue update: the issue must be visible, the project active
+# with issue tracking enabled, and the user allowed to edit the issue. The workflow must also
+# allow the transition to the closed status.
 class FastCloseController < ApplicationController
   before_action :find_issue
+  before_action :authorize_issue_edit
 
   # Closes the issue by transitioning it to the target closed status.
   # Validates that a closed status exists and that the current user is allowed to use it.
@@ -39,11 +41,11 @@ class FastCloseController < ApplicationController
 
   private
 
-  # Finds the issue from the URL parameter and sets the project context.
-  def find_issue
-    @issue = Issue.find(params[:id])
-    @project = @issue.project
-  rescue ActiveRecord::RecordNotFound
-    render_404
+  # Applies the permission checks of Redmine's issue update action and then requires
+  # the user to be allowed to edit the issue attributes (status included).
+  def authorize_issue_edit
+    return unless authorize("issues", "update")
+
+    deny_access unless @issue.attributes_editable?
   end
 end

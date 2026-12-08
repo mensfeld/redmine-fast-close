@@ -3,6 +3,8 @@
 ## [1.1.1] - Unreleased
 
 ### Fixed
+- Fast close now applies the same authorization as Redmine's issue update: the issue must be visible to the user, the project must be active (not closed or archived, also for administrators), the issue tracking module must be enabled and the user must be allowed to edit the issue (`edit_issues`, or `edit_own_issues` for their own issues)
+- The close button is shown only to users allowed to edit the issue
 - Closing an issue that has an open subtask or is blocked by an open issue now shows Redmine's reason instead of "You are not allowed to close this issue."
 
 ## [1.1.0] - 2026-05-06

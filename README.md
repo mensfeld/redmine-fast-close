@@ -9,7 +9,7 @@ Closing an issue in Redmine requires: Edit → change status → Save. This plug
 ## Features
 
 - One-click close button on the issue detail view
-- Respects Redmine workflow — button only appears when the user is allowed to transition to a closed status
+- Respects Redmine permissions and workflow — button only appears when the user may edit the issue and is allowed to transition it to a closed status
 - Proper journal entry is created for the status change
 - Localized in English and Polish (falls back to English for other languages)
 
