@@ -58,6 +58,53 @@ jobs:
       - name: Run yard-lint
         run: bundle exec yard-lint lib/
 
+  tests:
+    name: Tests (Redmine ${{ matrix.redmine }}, Ruby ${{ matrix.ruby }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - redmine: '6.1.7'
+            ruby: '3.4.13'
+          - redmine: '5.1.13'
+            ruby: '3.2.11'
+    env:
+      RAILS_ENV: test
+      BUNDLE_WITHOUT: development
+    steps:
+      - name: Check out Redmine
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: redmine/redmine
+          ref: ${{ matrix.redmine }}
+          path: redmine
+      - name: Check out plugin
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: redmine/plugins/redmine_fast_close
+      - name: Configure database
+        working-directory: redmine
+        run: |
+          cat > config/database.yml <<'YAML'
+          test:
+            adapter: sqlite3
+            database: db/redmine_test.sqlite3
+          YAML
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+          working-directory: redmine
+      - name: Prepare database
+        working-directory: redmine
+        run: bundle exec rake db:create db:migrate redmine:plugins:migrate
+      - name: Run plugin tests
+        working-directory: redmine
+        run: bundle exec rake redmine:plugins:test NAME=redmine_fast_close
+
   ci-success:
     name: CI Success
     runs-on: ubuntu-latest
@@ -65,6 +112,7 @@ jobs:
     needs:
       - rubocop
       - yard-lint
+      - tests
     steps:
       - name: Check all jobs passed
         if: |
