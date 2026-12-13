@@ -6,6 +6,7 @@ concurrency:
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [ master ]
   push:
     branches: [ master ]
@@ -21,6 +22,7 @@ env:
 
 jobs:
   rubocop:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
@@ -40,6 +42,7 @@ jobs:
         run: bundle exec rubocop
 
   yard-lint:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
@@ -59,6 +62,7 @@ jobs:
         run: bundle exec yard-lint lib/
 
   tests:
+    if: github.event.pull_request.draft != true
     name: Tests (Redmine ${{ matrix.redmine }}, Ruby ${{ matrix.ruby }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -108,7 +112,7 @@ jobs:
   ci-success:
     name: CI Success
     runs-on: ubuntu-latest
-    if: always()
+    if: (always()) && github.event.pull_request.draft != true
     needs:
       - rubocop
       - yard-lint
