@@ -6,7 +6,7 @@ require_relative "lib/fast_close_status_resolver"
 Redmine::Plugin.register :redmine_fast_close do
   name "Redmine Fast Close"
   author "Maciej Mensfeld"
-  description 'Adds a one-click "Zamknij" (Close) button next to "Edytuj" on issue views.'
+  description 'Adds a one-click "Zamknij" (Close) button to the Previous/Next box in the issue details.'
   version "1.1.1"
   url "https://github.com/mensfeld/redmine-fast-close"
 
