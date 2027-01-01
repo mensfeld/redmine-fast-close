@@ -5,6 +5,9 @@ require File.expand_path("../../../../test/test_helper", __dir__)
 class FastCloseButtonTest < Redmine::ControllerTest
   tests IssuesController
 
+  fixtures :projects, :users, :roles, :members, :member_roles, :enabled_modules,
+    :trackers, :issue_statuses, :issues, :workflows, :enumerations
+
   def setup
     super
     @request.session[:user_id] = 2

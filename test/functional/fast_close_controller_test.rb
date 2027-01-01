@@ -3,6 +3,10 @@
 require File.expand_path("../../../../test/test_helper", __dir__)
 
 class FastCloseControllerTest < Redmine::ControllerTest
+  fixtures :projects, :users, :roles, :members, :member_roles, :enabled_modules,
+    :trackers, :projects_trackers, :issue_statuses, :issue_categories, :issues,
+    :workflows, :enumerations
+
   def setup
     super
     @issue = Issue.find(1)
